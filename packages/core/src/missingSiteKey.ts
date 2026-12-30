@@ -20,3 +20,17 @@ export function warnMissingSiteKey(siteKey: string | undefined, warn: (message: 
   warned = true;
   warn(MISSING_SITE_KEY);
 }
+
+// A file URL has an opaque origin, so a site key cannot authorize the page for free answers.
+export const FILE_PROTOCOL_WARNING = 'AI Connect: this page is opened from a local file (file://). '
+  + 'Serve it over http://localhost or http://127.0.0.1 for development, or use your site\'s HTTPS domain.';
+
+let warnedFileProtocol = false;
+
+export function warnFileProtocol(protocol: string, warn: (message: string) => void = console.warn): void {
+  if (warnedFileProtocol || protocol !== 'file:') {
+    return;
+  }
+  warnedFileProtocol = true;
+  warn(FILE_PROTOCOL_WARNING);
+}
